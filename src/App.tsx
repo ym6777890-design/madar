@@ -19,7 +19,7 @@ export default function App() {
   return (
     <AppProvider>
       <FeedbackProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Gate />
         </BrowserRouter>
       </FeedbackProvider>
@@ -83,7 +83,7 @@ function useUnread() {
         load()
         // local alert while the app is open in the background (not server push)
         if (document.hidden && window.Notification?.permission === 'granted') {
-          try { new window.Notification('مدار', { body: text(p.new as Notification), icon: '/icon-192.png' }) } catch { /* Android requires a service worker */ }
+          try { new window.Notification('مدار', { body: text(p.new as Notification), icon: `${import.meta.env.BASE_URL}icon-192.png` }) } catch { /* Android requires a service worker */ }
         }
       }).subscribe()
     return () => { removeEventListener('madar:notifications', load); void supabase.removeChannel(channel) }

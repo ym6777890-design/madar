@@ -80,7 +80,7 @@ export function Manage() {
 
   const invite = () => run(async () => {
     const token = await must(supabase.rpc('create_invitation', { p_group: gid, p_days: 7, p_max_uses: 100 }))
-    setLink(`${location.origin}/join/${token}`)
+    setLink(`${location.origin}${import.meta.env.BASE_URL}join/${token}`)
     await q.reload()
   })
   return (

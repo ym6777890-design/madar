@@ -115,3 +115,13 @@ supabase/functions/   transcribe, summarize, delete-account (+ Transcription Ser
 scripts/        الشعار وService Worker
 tests/          الأمان، التسجيل، المزامنة، التفريغ
 ```
+
+## GitHub Pages
+
+الموقع المنشور هو محتوى مجلد `docs` على فرع `main`. بعد أي تعديل:
+
+```
+npm run build:pages
+```
+
+ثم ارفع التغييرات، ومن ضمنها `docs`.

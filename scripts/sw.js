@@ -12,7 +12,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)
   if (e.request.method !== 'GET' || url.origin !== location.origin) return
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).catch(() => caches.match('/index.html', { ignoreSearch: true })))
+    e.respondWith(fetch(e.request).catch(() => caches.match('__BASE__index.html', { ignoreSearch: true })))
   } else if (FILES.includes(url.pathname)) {
     e.respondWith(caches.match(url.pathname).then((hit) => hit || fetch(e.request)))
   }

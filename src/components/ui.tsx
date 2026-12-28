@@ -192,5 +192,5 @@ export function Avatar({ path, name, size = 40 }: { path?: string | null; name?:
 }
 
 export const Logo = ({ className = 'h-9', dark }: { className?: string; dark?: boolean }) => (
-  <img src={dark ? '/logo-dark.svg' : '/logo.svg'} alt="مدار MADAR" className={className} />
+  <img src={import.meta.env.BASE_URL + (dark ? 'logo-dark.svg' : 'logo.svg')} alt="مدار MADAR" className={className} />
 )

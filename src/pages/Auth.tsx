@@ -41,7 +41,7 @@ export function Login() {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
   const { busy, run } = useAction()
-  const redirect = location.origin
+  const redirect = location.origin + import.meta.env.BASE_URL
   const magic = (e: FormEvent) => {
     e.preventDefault()
     void run(async () => {
