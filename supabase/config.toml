@@ -1,0 +1,8 @@
+project_id = "madar"
+# The function verifies the caller itself; cron calls carry no JWT.
+[functions.transcribe]
+verify_jwt = false
+[functions.summarize]
+verify_jwt = false
+[functions.delete-account]
+verify_jwt = false
